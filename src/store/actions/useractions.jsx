@@ -15,10 +15,10 @@ export const asyncUserEnrolledCourse = (info) => async (dispatch,getstate)=>{
        const updatedUser = {...user,courses:[...user.courses,courseid]};
 
        {
-        const {data} = await axios.post('receipt/add_receipt',info);
+        const {data} = await axios.post('/receipt/add_receipt',info);
        }
        
-       const {data} = await axios.post(`courseprogress/create/${user._id}/${courseid}`); 
+       const {data} = await axios.post(`/courseprogress/create/${user._id}/${courseid}`); 
 
        await dispatch(asyncUpdateUser(updatedUser));
     }
@@ -26,10 +26,6 @@ export const asyncUserEnrolledCourse = (info) => async (dispatch,getstate)=>{
         console.log(error);
     }
 }
-
-
-
-
 
 
 export const asyncSignupUser = (user) => async (dispatch,getstate)=>{
@@ -48,7 +44,7 @@ export const asyncSignupUser = (user) => async (dispatch,getstate)=>{
 export const asyncSigninUser =  (user) => async (dispatch,getstate) =>{
     
     try{
-        const {data} = await axios.post('user/users',user);
+        const {data} = await axios.post('/user/users',user);
         
         localStorage.setItem('user',JSON.stringify(data));
         dispatch(asyncCurrentUser());
@@ -99,9 +95,7 @@ export const asyncSignoutUser =  () => async (dispatch,getstate) =>{
         dispatch(logoutUser());
         const {data} = await axios.get('/user/logout');
       
-        console.log(data);
-        
-        console.log("hiii");
+        // console.log(data);
     }
     catch(error){
         console.log(error);
@@ -163,7 +157,7 @@ export const asyncRemoveCourse = (courseid) => async (dispatch,getstate)=>{
         await dispatch(asyncUpdateUser(updatedUser));
 
         const {data} = await axios.delete(`/courses/remove_course/${courseid}`);
-        console.log(data);
+        // console.log(data);
         
 
 

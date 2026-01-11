@@ -7,8 +7,9 @@ import { loadCourses } from '../reducer/courseslice';
 
 export const asyncGetAllCourses = ()=> async (dispatch,getstate)=>{
     try{
-
-        const {data} = await axios.get('courses/allcourses');
+        // console.log("get all course called");
+        const {data} = await axios.get('/courses/allcourses');
+        // console.log(data);
         dispatch(loadCourses(data));
         return data;
 
@@ -28,7 +29,7 @@ export const asyncpublishCourse = (frontendData)=>async (dispatch,getstate)=>{
         const currentCourse = courses.find((ele)=>ele._id==courseid);
         const updatedCourse = {...currentCourse,status:"published"};
 
-        console.log(updatedCourse);
+        // console.log(updatedCourse);
 
 
         const {data} = await axios.post('/courses/course/updatecourse',updatedCourse);
@@ -59,7 +60,7 @@ export const asynceditCourse = (frontendData) => async (dispatch,getstate)=>{
         formDataToSend.append('file',file);
         formDataToSend.append('updatedCourse',JSON.stringify(updatedCourse));
 
-        console.log(formDataToSend);
+        // console.log(formDataToSend);
 
         const {data} = await  axios.post('/courses/course/updatecourse',formDataToSend);
 

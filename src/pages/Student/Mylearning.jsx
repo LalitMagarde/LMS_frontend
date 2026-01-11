@@ -78,8 +78,8 @@ const Mylearning = () => {
           <Link to={`/student/mylearning/courseinfo/${course._id}`} key={course._id} className="bg-white shadow-md rounded-xl overflow-hidden hover:scale-105 transition-transform duration-200 relative">
               <img src={course.thumbnail} alt={course.title} className="w-full h-40 object-cover p-2 border-2 rounded-xl border-gray-400" />
               { 
-                courseStatus(course._id) ? 
-                <span className='absolute top-3 right-3 bg-green-100 border-2  border-green-500 text-green-700 px-1.5 rounded'>completed</span>:<></>
+                courseStatus(course._id)==true && 
+                <span key={course._id} className='absolute top-3 right-3 bg-green-100 border-2  border-green-500 text-green-700 px-1.5 rounded'>completed</span>
 
               }
               

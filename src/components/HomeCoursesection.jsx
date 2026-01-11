@@ -15,8 +15,8 @@ const HomeCoursesection = () => {
 
 
   useEffect(()=>{
-     dispatch(asyncGetAllCourses());
-    },[dispatch]);
+    !courses && dispatch(asyncGetAllCourses());
+    },[courses]);
    
   useEffect(()=>{
     if(courses.length>0){

@@ -15,9 +15,8 @@ const App = () => {
    },[user])
 
   return (
-     <>
-    <Mainroutes/>
-    </>
+        <Mainroutes/>
+
   )
 }
 

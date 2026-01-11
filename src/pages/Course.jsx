@@ -44,9 +44,10 @@ const Course = () => {
 
    async function payNow() {
       const amount = currentCourse.price;
-
+      
+      console.log(import.meta.env.VITE_RAZOR_PAY_ORDER_API);
       // Create order by calling the server endpoint
-      const response = await fetch('http://localhost:3000/payment/create_order', {
+      const response = await fetch( import.meta.env.VITE_RAZOR_PAY_ORDER_API, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json'
